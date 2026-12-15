@@ -12,3 +12,9 @@ def fizzbuzz(n) -> str:
     if n % 5 == 0:
         return "Buzz"
     return str(n)
+
+
+def fizzbuzz_range(n) -> list:
+    """Return ``[fizzbuzz(1), ..., fizzbuzz(n)]`` for an integer ``n`` >= 1."""
+    fizzbuzz(n)  # reuse its validation: raises TypeError/ValueError on bad input
+    return [fizzbuzz(i) for i in range(1, n + 1)]
