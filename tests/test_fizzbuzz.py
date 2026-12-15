@@ -79,14 +79,21 @@ def test_invalid_range_raises_valueerror_with_constraint_message(n):
     ), "message must state the input must be >= 1"
 
 
-# --- AC9: non-integer input is rejected rather than coerced --------------------
+# --- AC9: non-integer input is rejected with TypeError, not coerced ------------
 @pytest.mark.parametrize("bad", [1.5, "3", None])
 def test_non_integer_input_is_rejected(bad):
-    with pytest.raises((ValueError, TypeError)):
+    with pytest.raises(TypeError):
         fizzbuzz(bad)
 
 
-# --- AC10: the function is pure ------------------------------------------------
+# --- AC10: booleans are rejected explicitly (bool subclasses int) --------------
+@pytest.mark.parametrize("bad", [True, False])
+def test_boolean_input_raises_typeerror(bad):
+    with pytest.raises(TypeError):
+        fizzbuzz(bad)
+
+
+# --- AC11: the function is pure ------------------------------------------------
 @pytest.mark.parametrize("n", [1, 3, 5, 15, 7])
 def test_repeated_calls_are_equal(n):
     assert fizzbuzz(n) == fizzbuzz(n)
